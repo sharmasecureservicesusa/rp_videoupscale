@@ -1,26 +1,6 @@
 name: Build and Push Docker Image to GHCR
 
-on:
-  push:
-    branches:
-      - main
-  workflow_dispatch:
-    tags:
-      - 'v*.*.*'
-    paths:
-      - 'Dockerfile'
-      - '**/Dockerfile'
-      - '**/*.py'
-      - 'requirements.txt'  # Optional: includes dependency updates
-  pull_request:
-    branches:
-      - main
-    paths:
-      - 'Dockerfile'
-      - '**/Dockerfile'
-      - '**/*.py'
-      - 'requirements.txt'
-
+on: workflow_dispatch
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
